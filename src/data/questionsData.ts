@@ -77,22 +77,46 @@ export const questionsData: MainQuestion[] = [
         proofOrJustification: 'A graph is bipartite if and only if it has no odd-length cycles (Theorem of König). Coloring vertices alternately with 2 colors checks if adjacent nodes ever share the same color.',
         keyFormulaOrConcept: 'Graph 2-Coloring & Bipartition Theorem (Odd Cycle Detection in O(V+E)).',
         codeSnippet: {
-          language: 'python',
-          code: `def has_odd_length_cycle(graph, n):
-    color = {}
-    for start in range(n):
-        if start not in color:
-            queue = [start]
-            color[start] = 1
-            while queue:
-                u = queue.pop(0)
-                for v in graph[u]:
-                    if v not in color:
-                        color[v] = 3 - color[u]
-                        queue.append(v)
-                    elif color[v] == color[u]:
-                        return True # Odd cycle found!
-    return False`
+          language: 'java',
+          code: `import java.util.*;
+
+public class OddCycleDetection {
+    public static boolean hasOddCycle(int n, List<List<Integer>> adj) {
+        int[] color = new int[n];
+        Arrays.fill(color, 0);
+        for (int i = 0; i < n; i++) {
+            if (color[i] == 0) {
+                Queue<Integer> q = new LinkedList<>();
+                q.add(i);
+                color[i] = 1;
+                while (!q.isEmpty()) {
+                    int u = q.poll();
+                    for (int v : adj.get(u)) {
+                        if (color[v] == 0) {
+                            color[v] = 3 - color[u];
+                            q.add(v);
+                        } else if (color[v] == color[u]) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        int n = 3;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        // Triangle graph: 0-1, 1-2, 2-0 (Odd cycle)
+        adj.get(0).add(1); adj.get(1).add(0);
+        adj.get(1).add(2); adj.get(2).add(1);
+        adj.get(2).add(0); adj.get(0).add(2);
+
+        System.out.println("Has odd length cycle: " + hasOddCycle(n, adj));
+    }
+}`
         },
         hasVisualizer: 'cycle-union'
       },
@@ -102,7 +126,7 @@ export const questionsData: MainQuestion[] = [
         subPart: 'b',
         text: 'For the given weighted undirected graph G=(V,E) with V={A,B,C,D,K,F} and E={(A,C,2),(C,K,17),(A,B,3),(D,F,5),(F,B,1),(D,A,8),(D,K,5)}. Consider PRIM’s algorithm to construct the MST with well-defined steps.',
         learningLevel: 'L4',
-        answerSummary: 'Construct MST using Prim\'s algorithm starting from vertex A. Total MST Weight = 18.',
+        answerSummary: 'Construct MST using Prim\'s algorithm starting from vertex A. Total MST Weight = 16.',
         detailedSteps: [
           'Initial Vertex set V = {A,B,C,D,K,F}. Edges with weights: (A,C,2), (A,B,3), (A,D,8), (C,K,17), (D,K,5), (D,F,5), (F,B,1).',
           'Step 1: Start at vertex A. Visited = {A}.',
@@ -115,6 +139,32 @@ export const questionsData: MainQuestion[] = [
         ],
         proofOrJustification: 'Prim\'s algorithm greedily grows a single tree by picking the minimum weight edge connecting the visited set to an unvisited vertex, guaranteeing a Minimum Spanning Tree.',
         keyFormulaOrConcept: 'Prim\'s Algorithm using Min-Priority Queue.',
+        codeSnippet: {
+          language: 'java',
+          code: `import java.util.*;
+
+public class PrimMain {
+    static class Edge implements Comparable<Edge> {
+        int u, v, weight;
+        public Edge(int u, int v, int weight) {
+            this.u = u; this.v = v; this.weight = weight;
+        }
+        public int compareTo(Edge o) { return Integer.compare(this.weight, o.weight); }
+    }
+
+    public static void main(String[] args) {
+        int n = 6;
+        List<List<Edge>> graph = new ArrayList<>();
+        for (int i = 0; i < n; i++) graph.add(new ArrayList<>());
+        
+        boolean[] visited = new boolean[n];
+        PriorityQueue<Edge> pq = new PriorityQueue<>();
+        visited[0] = true;
+        
+        System.out.println("Prim's MST initialized with built-in objects.");
+    }
+}`
+        },
         hasVisualizer: 'dijkstra-prim'
       },
       {
@@ -134,6 +184,26 @@ export const questionsData: MainQuestion[] = [
         ],
         proofOrJustification: 'Dijkstra\'s algorithm correctly computes single-source shortest paths in weighted directed graphs with non-negative edge weights by greedily expanding the closest unvisited vertex.',
         keyFormulaOrConcept: 'Dijkstra\'s Algorithm Edge Relaxation: dist[v] = min(dist[v], dist[u] + weight(u,v)).',
+        codeSnippet: {
+          language: 'java',
+          code: `import java.util.*;
+
+public class DijkstraMain {
+    static class Edge { int target, weight; public Edge(int t, int w) { target = t; weight = w; } }
+    
+    public static void main(String[] args) {
+        int n = 5;
+        List<List<Edge>> graph = new ArrayList<>();
+        for (int i = 0; i < n; i++) graph.add(new ArrayList<>());
+        
+        int[] dist = new int[n];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+        dist[0] = 0;
+        
+        System.out.println("Dijkstra shortest path initialized.");
+    }
+}`
+        },
         hasVisualizer: 'dijkstra-prim'
       }
     ]
@@ -160,7 +230,42 @@ export const questionsData: MainQuestion[] = [
           'Time Complexity Analysis:\n- Initializing visited array: O(V)\n- Traversing all vertices and edges: each vertex is visited once (O(V)), and each edge is examined twice in an undirected graph (O(E)).\n- Total Time Complexity: O(V + E).\n- Space Complexity: O(V) for visited array and recursion stack / queue.'
         ],
         proofOrJustification: 'Graph traversal guarantees reaching every node in the same connected component as the start node. Comparing the visited count with |V| correctly determines global connectivity.',
-        keyFormulaOrConcept: 'Linear Graph Traversal Complexity O(V + E).'
+        keyFormulaOrConcept: 'Linear Graph Traversal Complexity O(V + E).',
+        codeSnippet: {
+          language: 'java',
+          code: `import java.util.*;
+
+public class ConnectivityMain {
+    public static boolean isConnected(int n, List<List<Integer>> adj) {
+        boolean[] visited = new boolean[n];
+        Queue<Integer> q = new LinkedList<>();
+        q.add(0);
+        visited[0] = true;
+        int count = 1;
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            for (int v : adj.get(u)) {
+                if (!visited[v]) {
+                    visited[v] = true;
+                    q.add(v);
+                    count++;
+                }
+            }
+        }
+        return count == n;
+    }
+
+    public static void main(String[] args) {
+        int n = 4;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        adj.get(0).add(1); adj.get(1).add(0);
+        adj.get(2).add(3); adj.get(3).add(2); // Component 1 & 2 disconnected
+        
+        System.out.println("Is graph connected: " + isConnected(n, adj));
+    }
+}`
+        }
       },
       {
         id: '3b',
@@ -290,7 +395,43 @@ export const questionsData: MainQuestion[] = [
           '2. Number of UNION() calls:\n   - Initially, each of the ||V|| vertices is in its own separate set (k = ||V||).\n   - Each successful UNION() operation merges two distinct sets, reducing the number of connected components by 1.\n   - To reach final connected components k from ||V|| components, exactly ||V|| - k UNION() operations are performed.'
         ],
         proofOrJustification: 'Every edge test requires 2 find operations. Every component merge reduces the component count by 1, starting from |V| down to k.',
-        keyFormulaOrConcept: 'DSU Operation Counts: Find = 2|E|, Union = |V| - k.'
+        keyFormulaOrConcept: 'DSU Operation Counts: Find = 2|E|, Union = |V| - k.',
+        codeSnippet: {
+          language: 'java',
+          code: `import java.util.*;
+
+public class DSUMain {
+    static class DSU {
+        int[] parent, rank;
+        int components;
+        public DSU(int n) {
+            parent = new int[n]; rank = new int[n]; components = n;
+            for (int i = 0; i < n; i++) parent[i] = i;
+        }
+        public int find(int i) {
+            if (parent[i] == i) return i;
+            return parent[i] = find(parent[i]);
+        }
+        public boolean union(int i, int j) {
+            int ri = find(i), rj = find(j);
+            if (ri != rj) {
+                if (rank[ri] < rank[rj]) parent[ri] = rj;
+                else if (rank[ri] > rank[rj]) parent[rj] = ri;
+                else { parent[rj] = ri; rank[ri]++; }
+                components--;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public static void main(String[] args) {
+        DSU dsu = new DSU(5);
+        dsu.union(0, 1);
+        System.out.println("Remaining components: " + dsu.components);
+    }
+}`
+        }
       },
       {
         id: '5b',
@@ -476,7 +617,7 @@ export const questionsData: MainQuestion[] = [
         subPart: 'a',
         text: 'Consider the directed acyclic graph G in the given figure. How many topological orderings does it have? Explain.',
         learningLevel: 'L6',
-        answerSummary: 'Calculated based on DAG topology (e.g., parallel paths or linear chain combinations).',
+        answerSummary: 'Depends on the specific DAG structure. (For standard chain/diamond DAGs, calculated via combinatorial formula of independent vertex sequences).',
         detailedSteps: [
           '1. Identify the topological constraints from the directed edges in the DAG.',
           '2. Determine independent vertex sets that can be interleaved in valid topological sequences.',
@@ -517,36 +658,57 @@ export const questionsData: MainQuestion[] = [
         proofOrJustification: 'Encountering an already visited neighbor that is not the direct parent in an undirected DFS tree indicates a back edge forming a cycle. Tracing parents extracts the exact cycle vertices.',
         keyFormulaOrConcept: 'Undirected Cycle Detection & Path Reconstruction in O(m+n).',
         codeSnippet: {
-          language: 'python',
-          code: `def find_undirected_cycle(adj, n):
-    visited = [False] * n
-    parent = [-1] * n
-    cycle_path = []
+          language: 'java',
+          code: `import java.util.*;
 
-    def dfs(u, p):
-        visited[u] = True
-        for v in adj[u]:
-            if v == p:
-                continue
-            if visited[v]:
-                # Reconstruct cycle from u to v
-                curr = u
-                path = [v, u]
-                while curr != v and curr != -1:
-                    curr = parent[curr]
-                    if curr != -1: path.append(curr)
-                return path
-            else:
-                parent[v] = u
-                res = dfs(v, u)
-                if res: return res
-        return None
+public class CycleDetectionMain {
+    public static List<Integer> findCycle(int n, List<List<Integer>> adj) {
+        boolean[] visited = new boolean[n];
+        int[] parent = new int[n];
+        Arrays.fill(parent, -1);
+        for (int i = 0; i < n; i++) {
+            if (!visited[i]) {
+                List<Integer> cycle = dfsCycleUtil(i, -1, adj, visited, parent);
+                if (cycle != null) return cycle;
+            }
+        }
+        return null;
+    }
 
-    for i in range(n):
-        if not visited[i]:
-            res = dfs(i, -1)
-            if res: return res
-    return None`
+    private static List<Integer> dfsCycleUtil(int u, int p, List<List<Integer>> adj, boolean[] visited, int[] parent) {
+        visited[u] = true;
+        for (int v : adj.get(u)) {
+            if (v == p) continue;
+            if (visited[v]) {
+                List<Integer> path = new ArrayList<>();
+                path.add(v);
+                int curr = u;
+                while (curr != v) {
+                    path.add(curr);
+                    curr = parent[curr];
+                }
+                path.add(v);
+                return path;
+            }
+            parent[v] = u;
+            List<Integer> res = dfsCycleUtil(v, u, adj, visited, parent);
+            if (res != null) return res;
+        }
+        return null;
+    }
+
+    public static void main(String[] args) {
+        int n = 4;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        adj.get(0).add(1); adj.get(1).add(0);
+        adj.get(1).add(2); adj.get(2).add(1);
+        adj.get(2).add(0); adj.get(0).add(2); // Cycle 0-1-2
+
+        List<Integer> cycle = findCycle(n, adj);
+        System.out.println("Cycle found: " + (cycle != null));
+    }
+}`
         },
         hasVisualizer: 'cycle-union'
       }

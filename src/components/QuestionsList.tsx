@@ -198,9 +198,9 @@ export const QuestionsList: React.FC<QuestionsListProps> = ({ onJumpToVisualizer
                           {sub.codeSnippet && (
                             <div className="rounded-xl overflow-hidden border border-slate-700">
                               <div className="bg-slate-800 px-4 py-2 text-xs font-mono text-slate-300 border-b border-slate-700 flex items-center justify-between">
-                                <span>Python Implementation Snippet</span>
+                                <span>Java Implementation</span>
                               </div>
-                              <pre className="p-4 bg-slate-950 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed">
+                              <pre className="p-4 bg-slate-950 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed">
                                 <code>{sub.codeSnippet.code}</code>
                               </pre>
                             </div>
