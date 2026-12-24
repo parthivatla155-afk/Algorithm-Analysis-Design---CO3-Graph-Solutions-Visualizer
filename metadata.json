@@ -1,6 +1,0 @@
-{
-  "name": "Algorithm Analysis & Design - CO3 Graph Solutions & Visualizer",
-  "description": "Comprehensive step-by-step solutions, interactive graph visualizers, code implementations, and tutorials for AAD (CSE 2631) CO3 Graph Algorithms practice questions.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
