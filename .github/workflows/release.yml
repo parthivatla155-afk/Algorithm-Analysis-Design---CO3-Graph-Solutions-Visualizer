@@ -26,4 +26,4 @@ jobs:
       - name: Build and publish Windows installer
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run electron:build -- --publish always
+        run: npm run electron:build -- --publish always -c.publish.provider=github -c.publish.releaseType=release
