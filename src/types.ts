@@ -13,6 +13,7 @@ export interface SubQuestion {
   id: string; // e.g., "1a", "1b"
   questionNumber: number;
   subPart: string;
+  conceptName: string;
   text: string;
   learningLevel: LearningLevel;
   answerSummary: string;

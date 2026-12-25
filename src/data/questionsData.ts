@@ -10,6 +10,7 @@ export const questionsData: MainQuestion[] = [
         id: '1a',
         questionNumber: 1,
         subPart: 'a',
+        conceptName: 'Connected Components Analysis',
         text: 'Given an undirected graph G=(V,E), with V={a,b,c,t,f,d,e,g,k} and E = {(a,b),(c,d),(e,f),(t,b),(c,f),(k,d),(b,g),(t,a)}. With proper justification, find whether the graph is connected or not.',
         learningLevel: 'L5',
         answerSummary: 'The graph is NOT connected. It consists of two disconnected connected components.',
@@ -27,6 +28,7 @@ export const questionsData: MainQuestion[] = [
         id: '1b',
         questionNumber: 1,
         subPart: 'b',
+        conceptName: 'Strong Connectivity Logical Quantifiers',
         text: 'Which of the given two statements is more suitable to say a directed graph is not strongly connected and why? (i) If every pair of vertices in a directed graph is not mutually reachable, then the graph is not strongly connected. (ii) If at least one pair of vertices in a directed graph is not mutually reachable, then the graph is not strongly connected.',
         learningLevel: 'L4',
         answerSummary: 'Statement (ii) is more suitable and mathematically precise.',
@@ -42,6 +44,7 @@ export const questionsData: MainQuestion[] = [
         id: '1c',
         questionNumber: 1,
         subPart: 'c',
+        conceptName: 'DFS Tree vs Shortest Paths',
         text: 'For an undirected un-weighted graph G=(V,E), constructing a DFS tree rooted at some u in V implies estimating the shortest path from u to all other nodes. State whether TRUE or FALSE with proper reason.',
         learningLevel: 'L3',
         answerSummary: 'FALSE.',
@@ -64,6 +67,7 @@ export const questionsData: MainQuestion[] = [
         id: '2a',
         questionNumber: 2,
         subPart: 'a',
+        conceptName: 'Odd-Length Cycle Detection & Bipartite 2-Coloring',
         text: 'Given an undirected graph, design a suitable algorithm to detect the presence of odd-length cycles.',
         learningLevel: 'L5',
         answerSummary: 'Use Bipartite Graph Checking via BFS or DFS (2-Coloring). A graph contains an odd-length cycle if and only if it is NOT bipartite.',
@@ -109,7 +113,6 @@ public class OddCycleDetection {
         int n = 3;
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
-        // Triangle graph: 0-1, 1-2, 2-0 (Odd cycle)
         adj.get(0).add(1); adj.get(1).add(0);
         adj.get(1).add(2); adj.get(2).add(1);
         adj.get(2).add(0); adj.get(0).add(2);
@@ -124,6 +127,7 @@ public class OddCycleDetection {
         id: '2b',
         questionNumber: 2,
         subPart: 'b',
+        conceptName: 'Prim\'s Minimum Spanning Tree (MST)',
         text: 'For the given weighted undirected graph G=(V,E) with V={A,B,C,D,K,F} and E={(A,C,2),(C,K,17),(A,B,3),(D,F,5),(F,B,1),(D,A,8),(D,K,5)}. Consider PRIM’s algorithm to construct the MST with well-defined steps.',
         learningLevel: 'L4',
         answerSummary: 'Construct MST using Prim\'s algorithm starting from vertex A. Total MST Weight = 16.',
@@ -171,6 +175,7 @@ public class PrimMain {
         id: '2c',
         questionNumber: 2,
         subPart: 'c',
+        conceptName: 'Dijkstra\'s Single-Source Shortest Paths',
         text: 'Given a weighted directed graph G=(V,E) with V={a,b,c,d,e} and E={(a→b,10),(a→d,5),(b→c,2),(b→d,3),(c→e,4),(d→b,1),(e→b,6),(d→e,4),(e→c,12)}. Estimate the shortest path from vertex ‘a’ to all other vertices with well-defined steps.',
         learningLevel: 'L3',
         answerSummary: 'Shortest paths from vertex \'a\' using Dijkstra\'s algorithm: d(a)=0, d(b)=6, d(c)=8, d(d)=5, d(e)=9.',
@@ -217,6 +222,7 @@ public class DijkstraMain {
         id: '3a',
         questionNumber: 3,
         subPart: 'a',
+        conceptName: 'Graph Connectivity Verification & Complexity',
         text: 'Given an undirected graph G:(V,E), design an algorithm to decide whether the given graph is connected or not. Analyse its time complexity.',
         learningLevel: 'L6',
         answerSummary: 'Algorithm using BFS/DFS. Time Complexity: O(V + E).',
@@ -260,7 +266,7 @@ public class ConnectivityMain {
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
         adj.get(0).add(1); adj.get(1).add(0);
-        adj.get(2).add(3); adj.get(3).add(2); // Component 1 & 2 disconnected
+        adj.get(2).add(3); adj.get(3).add(2);
         
         System.out.println("Is graph connected: " + isConnected(n, adj));
     }
@@ -271,6 +277,7 @@ public class ConnectivityMain {
         id: '3b',
         questionNumber: 3,
         subPart: 'b',
+        conceptName: 'DFS Tree Generation & Path Backtracking',
         text: 'Given an undirected graph G where V={P,Q,R,S,T,U,V,W} and E={P-Q,P-R,Q-S,R-T,S-T,T-U,Q-R,R-U,U-V,V-W,W-S,R-V,T-W}. Generate the DFS tree starting from vertex W and trace back the path from W to all other vertices.',
         learningLevel: 'L3',
         answerSummary: 'DFS Tree rooted at W with back-tracing paths to all vertices.',
@@ -296,6 +303,7 @@ public class ConnectivityMain {
         id: '3c',
         questionNumber: 3,
         subPart: 'c',
+        conceptName: 'Directed Acyclic Graph (DAG) Acyclicity Test',
         text: 'Given a directed graph, explain how to decide whether the graph is acyclic or not.',
         learningLevel: 'L5',
         answerSummary: 'Use DFS with 3-state coloring (White, Grey, Black) or Kahn\'s Algorithm (Indegree topological sort check).',
@@ -324,6 +332,7 @@ public class ConnectivityMain {
         id: '4a',
         questionNumber: 4,
         subPart: 'a',
+        conceptName: 'Dijkstra\'s Shortest Path on Complex Graph',
         text: 'Given a weighted graph with V={A,B,C,D,E,F,G,H} and edges E={(C,F,5),(A,B,6),(G,H,9),(A,C,6),(A,D,4),(A,E,2),(F,A,6),(C,B,3),(C,D,11),(E,D,4),(E,F,2),(B,F,4)}. Find the shortest path from A to all other vertices using Dijkstra\'s algorithm.',
         learningLevel: 'L3',
         answerSummary: 'Shortest distances from A: d(A)=0, d(B)=5, d(C)=6, d(D)=4, d(E)=2, d(F)=4, d(G)=inf, d(H)=inf (G and H are disconnected).',
@@ -344,6 +353,7 @@ public class ConnectivityMain {
         id: '4b',
         questionNumber: 4,
         subPart: 'b',
+        conceptName: 'Strongly Connected Component Verification',
         text: 'Design an algorithm to determine whether a given directed graph is strongly connected or not.',
         learningLevel: 'L6',
         answerSummary: 'Algorithm using Kosaraju\'s or Tarjan\'s SCC algorithm or 2 BFS/DFS traversals.',
@@ -363,6 +373,7 @@ public class ConnectivityMain {
         id: '4c',
         questionNumber: 4,
         subPart: 'c',
+        conceptName: 'Directed Graph Cycle Detection via Recursion Stack',
         text: 'Design an efficient algorithm using DFS to check whether or not there exists a cyclic path in a directed graph.',
         learningLevel: 'L6',
         answerSummary: 'DFS with recursion stack tracking (grey vertices / ancestor stack).',
@@ -386,6 +397,7 @@ public class ConnectivityMain {
         id: '5a',
         questionNumber: 5,
         subPart: 'a',
+        conceptName: 'Union-Find & Disjoint Set Operation Accounting',
         text: 'Given an undirected graph G=(V,E) processed using UNION-FIND data structures, determine how many times FIND-SET() and UNION() are called in terms of ||V||, ||E||, and connected components k.',
         learningLevel: 'L5',
         answerSummary: 'FIND-SET() is called 2||E|| times. UNION() is called exactly ||V|| - k times (where k is the number of connected components).',
@@ -437,6 +449,7 @@ public class DSUMain {
         id: '5b',
         questionNumber: 5,
         subPart: 'b',
+        conceptName: 'Shortest Path Optimality Under Edge Squaring',
         text: 'Let P be a minimum cost s-t path on a weighted directed graph G(V,E,w). If each edge cost is replaced by its square, must P still be a minimum cost s-t path? Justify.',
         learningLevel: 'L3',
         answerSummary: 'FALSE. Squaring edge costs does not preserve the optimality of shortest paths.',
@@ -455,6 +468,7 @@ public class DSUMain {
         id: '5c',
         questionNumber: 5,
         subPart: 'c',
+        conceptName: 'DFS Traversal vs Dynamic Programming Comparison',
         text: 'In comparison to DFS, BFS and dynamic programming are closely related. TRUE or FALSE? Justify your answer.',
         learningLevel: 'L4',
         answerSummary: 'FALSE (or nuanced: BFS and DP share optimal substructure / shortest path properties, but DFS and DP are much more directly related through memoization and recursion).',
@@ -478,6 +492,7 @@ public class DSUMain {
         id: '6a',
         questionNumber: 6,
         subPart: 'a',
+        conceptName: 'Topological Sorting Counting & Linear Extensions',
         text: 'Determine the number of topological sorts of the given Directed Acyclic Graph (DAG).',
         learningLevel: 'L5',
         answerSummary: 'Depends on the specific DAG structure. (For standard chain/diamond DAGs, calculated via combinatorial formula of independent vertex sequences).',
@@ -495,6 +510,7 @@ public class DSUMain {
         id: '6b',
         questionNumber: 6,
         subPart: 'b',
+        conceptName: 'Simple Shortest Path Edge Bounds',
         text: 'Suppose G(V,E,w) is a weighted directed graph with ||V||=126 and ||E||=178 edges with no negative cycles. At least and at most how many edges can a shortest path P consist of?',
         learningLevel: 'L5',
         answerSummary: 'At least 1 edge (if destination is a direct neighbor). At most ||V|| - 1 = 125 edges.',
@@ -510,6 +526,7 @@ public class DSUMain {
         id: '6c',
         questionNumber: 6,
         subPart: 'c',
+        conceptName: 'Single-Source Reachability Connectivity Check',
         text: 'Design an algorithm to verify whether a given graph G:(V,E) is connected or not.',
         learningLevel: 'L3',
         answerSummary: 'Breadth-First Search (BFS) or Depth-First Search (DFS) reachability verification.',
@@ -534,6 +551,7 @@ public class DSUMain {
         id: '7a',
         questionNumber: 7,
         subPart: 'a',
+        conceptName: 'BFS Tree Construction & Level-Order Traversal',
         text: 'Given an undirected graph G where V={A,B,C,D,E,F,G,H} and E={B-A, C-A, B-D, E-B, D-E, E-F, B-C, C-E, G-C, C-H, H-G, F-H, C-F}. Apply BFS starting at node E on the given undirected graph G(V,E) and generate the BFS tree.',
         learningLevel: 'L4',
         answerSummary: 'BFS Tree starting from E.',
@@ -556,6 +574,7 @@ public class DSUMain {
         id: '7b',
         questionNumber: 7,
         subPart: 'b',
+        conceptName: 'BFS Maximum Queue Width & Peak Memory',
         text: 'Determine the minimum size of the QUEUE required to construct the BFS tree above and explain why.',
         learningLevel: 'L6',
         answerSummary: 'Maximum queue width during traversal (at least 4).',
@@ -575,6 +594,7 @@ public class DSUMain {
         id: '7c',
         questionNumber: 7,
         subPart: 'c',
+        conceptName: 'Transpose Graph Predecessor Reachability',
         text: 'Given a directed graph G(V,E), design an algorithm to find all vertices from which a given node u in V is reachable, and analyze its time complexity.',
         learningLevel: 'L3',
         answerSummary: 'Run BFS/DFS on the Transpose Graph $G^T$ starting from u. Time Complexity: O( ||V|| + ||E|| ).',
@@ -592,6 +612,7 @@ public class DSUMain {
         id: '7d',
         questionNumber: 7,
         subPart: 'd',
+        conceptName: 'Adjacency Matrix DFS Time Complexity Analysis',
         text: 'What is the running time of depth-first search (DFS) if the input graph is represented by an adjacency matrix instead of an adjacency list?',
         learningLevel: 'L4',
         answerSummary: 'O(||V||^2).',
@@ -615,6 +636,7 @@ public class DSUMain {
         id: '8a',
         questionNumber: 8,
         subPart: 'a',
+        conceptName: 'DAG Topological Orderings Enumeration',
         text: 'Consider the directed acyclic graph G in the given figure. How many topological orderings does it have? Explain.',
         learningLevel: 'L6',
         answerSummary: 'Depends on the specific DAG structure. (For standard chain/diamond DAGs, calculated via combinatorial formula of independent vertex sequences).',
@@ -631,6 +653,7 @@ public class DSUMain {
         id: '8b',
         questionNumber: 8,
         subPart: 'b',
+        conceptName: 'Forward vs Reverse BFS Reachability Comparison',
         text: 'Run BFS from vertex s in G, and run BFS from s in Grev (reverse orientation). Compare and comment on the traversal results.',
         learningLevel: 'L5',
         answerSummary: 'BFS(s) in G finds all vertices reachable FROM s (forward reachability). BFS(s) in Grev finds all vertices that can REACH s (backward reachability / predecessors).',
@@ -647,6 +670,7 @@ public class DSUMain {
         id: '8c',
         questionNumber: 8,
         subPart: 'c',
+        conceptName: 'Undirected Cycle Detection & Path Reconstruction in O(m+n)',
         text: 'Give an algorithm to detect whether a given undirected graph contains a cycle in O(m+n) time and output the cycle.',
         learningLevel: 'L6',
         answerSummary: 'DFS with parent tracking and cycle reconstruction. Time Complexity: O(m + n).',
@@ -703,7 +727,7 @@ public class CycleDetectionMain {
         for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
         adj.get(0).add(1); adj.get(1).add(0);
         adj.get(1).add(2); adj.get(2).add(1);
-        adj.get(2).add(0); adj.get(0).add(2); // Cycle 0-1-2
+        adj.get(2).add(0); adj.get(0).add(2);
 
         List<Integer> cycle = findCycle(n, adj);
         System.out.println("Cycle found: " + (cycle != null));

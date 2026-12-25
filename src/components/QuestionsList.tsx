@@ -130,9 +130,12 @@ export const QuestionsList: React.FC<QuestionsListProps> = ({ onJumpToVisualizer
                           <span className="bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold px-2.5 py-1 rounded-lg border border-indigo-500/30 mt-0.5">
                             ({sub.subPart})
                           </span>
-                          <p className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed">
-                            {sub.text}
-                          </p>
+                          <div>
+                            <div className="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-1">{sub.conceptName}</div>
+                            <p className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed">
+                              {sub.text}
+                            </p>
+                          </div>
                         </div>
 
                         <div className="flex items-center space-x-2 shrink-0">
