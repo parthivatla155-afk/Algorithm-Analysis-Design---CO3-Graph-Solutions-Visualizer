@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActiveTab } from '../types';
-import { BookOpen, PlayCircle, Code, FileText, Award, Network } from 'lucide-react';
+import { BookOpen, PlayCircle, Code, FileText, Award, Network, HelpCircle } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: ActiveTab;
@@ -10,10 +10,11 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
   const tabs = [
     { id: 'questions' as ActiveTab, label: 'CO3 Solutions', icon: BookOpen },
-    { id: 'visualizers' as ActiveTab, label: 'Interactive Visualizers', icon: PlayCircle },
-    { id: 'sandbox' as ActiveTab, label: 'Code Sandbox', icon: Code },
-    { id: 'pdf' as ActiveTab, label: 'Question Paper PDF', icon: FileText },
+    { id: 'visualizers' as ActiveTab, label: 'Visualizers', icon: PlayCircle },
+    { id: 'sandbox' as ActiveTab, label: 'Java Sandbox', icon: Code },
+    { id: 'pdf' as ActiveTab, label: 'Question Paper', icon: FileText },
     { id: 'quiz' as ActiveTab, label: 'Practice Quiz', icon: Award },
+    { id: 'guide' as ActiveTab, label: 'App Guide & Glossary', icon: HelpCircle },
   ];
 
   return (
@@ -25,11 +26,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
               <Network className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+              <h1 className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
                 CSE 2631: Algorithm Analysis & Design 1
-                <span className="text-xs bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30 font-medium">CO3 Graph Algorithms</span>
+                <span className="text-xs bg-indigo-500/25 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/40 font-medium">CO3 Graph Hub</span>
               </h1>
-              <p className="text-xs text-slate-400">Practice Set 03 Solutions & Interactive Visualizers</p>
+              <p className="text-xs text-slate-400">Complete Solutions, Java Programs & Interactive Visualizers</p>
             </div>
           </div>
 
@@ -41,7 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                     isActive
                       ? 'bg-indigo-600 text-white shadow-md shadow-indigo-900/50'
                       : 'text-slate-300 hover:bg-slate-800 hover:text-white'

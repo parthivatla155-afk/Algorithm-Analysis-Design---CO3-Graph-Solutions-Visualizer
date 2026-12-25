@@ -34,4 +34,4 @@ export interface MainQuestion {
   subQuestions: SubQuestion[];
 }
 
-export type ActiveTab = 'questions' | 'visualizers' | 'sandbox' | 'pdf' | 'quiz';
+export type ActiveTab = 'questions' | 'visualizers' | 'sandbox' | 'pdf' | 'quiz' | 'guide';

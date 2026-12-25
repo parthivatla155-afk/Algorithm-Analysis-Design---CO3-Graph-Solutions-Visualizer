@@ -11,6 +11,7 @@ import { VisualizersHub } from './components/VisualizersHub';
 import { CodeSandbox } from './components/CodeSandbox';
 import { PdfViewerTab } from './components/PdfViewerTab';
 import { QuizView } from './components/QuizView';
+import { GuideTab } from './components/GuideTab';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('questions');
@@ -29,6 +30,7 @@ export default function App() {
         {activeTab === 'sandbox' && <CodeSandbox />}
         {activeTab === 'pdf' && <PdfViewerTab />}
         {activeTab === 'quiz' && <QuizView />}
+        {activeTab === 'guide' && <GuideTab />}
       </main>
 
       <footer className="bg-slate-950 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
