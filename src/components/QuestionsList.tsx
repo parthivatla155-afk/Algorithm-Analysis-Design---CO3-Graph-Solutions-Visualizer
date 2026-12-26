@@ -132,14 +132,14 @@ export const QuestionsList: React.FC<QuestionsListProps> = ({ onJumpToVisualizer
                           </span>
                           <div>
                             <div className="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-1">{sub.conceptName}</div>
-                            <p className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed">
+                            <p className="text-base sm:text-lg text-slate-100 font-medium leading-relaxed">
                               {sub.text}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-center space-x-2 shrink-0">
-                          <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border ${
+                          <span className={`text-xs font-bold px-3 py-1 rounded-md border ${
                             sub.learningLevel === 'L6' ? 'bg-purple-950/60 border-purple-500/50 text-purple-300' :
                             sub.learningLevel === 'L5' ? 'bg-blue-950/60 border-blue-500/50 text-blue-300' :
                             sub.learningLevel === 'L4' ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300' :
@@ -148,28 +148,28 @@ export const QuestionsList: React.FC<QuestionsListProps> = ({ onJumpToVisualizer
                             {sub.learningLevel}
                           </span>
                           <button className="text-slate-400 hover:text-white p-1">
-                            {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                            {isExpanded ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
                           </button>
                         </div>
                       </div>
 
                       {isExpanded && (
-                        <div className="mt-6 pt-6 border-t border-slate-800 space-y-5">
+                        <div className="mt-6 pt-6 border-t border-slate-800 space-y-6">
                           {/* Answer summary */}
-                          <div className="bg-indigo-950/40 border border-indigo-900/50 rounded-xl p-4">
-                            <h4 className="text-xs uppercase font-bold text-indigo-400 mb-1 flex items-center gap-1.5">
+                          <div className="bg-indigo-950/40 border border-indigo-900/50 rounded-xl p-5">
+                            <h4 className="text-xs uppercase font-bold text-indigo-400 mb-1.5 flex items-center gap-2">
                               <CheckCircle className="w-4 h-4 text-emerald-400" />
                               Final Answer & Summary
                             </h4>
-                            <p className="text-sm font-semibold text-slate-100">{sub.answerSummary}</p>
+                            <p className="text-base font-semibold text-slate-100">{sub.answerSummary}</p>
                           </div>
 
                           {/* Detailed steps */}
-                          <div className="space-y-2">
+                          <div className="space-y-3">
                             <h4 className="text-xs uppercase font-bold text-slate-400">Step-by-Step Explanation & Walkthrough</h4>
-                            <div className="space-y-2 bg-slate-950/60 border border-slate-800 rounded-xl p-4">
+                            <div className="space-y-3 bg-slate-950/60 border border-slate-800 rounded-xl p-5">
                               {sub.detailedSteps.map((step, idx) => (
-                                <div key={idx} className="text-sm text-slate-300 flex items-start gap-2.5 leading-relaxed">
+                                <div key={idx} className="text-base text-slate-300 flex items-start gap-3 leading-relaxed">
                                   <span className="text-indigo-400 font-mono font-bold shrink-0 mt-0.5">{idx + 1}.</span>
                                   <span>{step}</span>
                                 </div>
@@ -178,20 +178,20 @@ export const QuestionsList: React.FC<QuestionsListProps> = ({ onJumpToVisualizer
                           </div>
 
                           {/* Proof / Justification */}
-                          <div className="bg-slate-800/50 border border-slate-700/80 rounded-xl p-4">
-                            <h4 className="text-xs uppercase font-bold text-slate-400 mb-1">Mathematical Proof & Justification</h4>
-                            <p className="text-sm text-slate-300 leading-relaxed">{sub.proofOrJustification}</p>
+                          <div className="bg-slate-800/50 border border-slate-700/80 rounded-xl p-5">
+                            <h4 className="text-xs uppercase font-bold text-slate-400 mb-1.5">Mathematical Proof & Justification</h4>
+                            <p className="text-base text-slate-300 leading-relaxed">{sub.proofOrJustification}</p>
                           </div>
 
                           {/* Key Concept */}
-                          <div className="flex items-center justify-between text-xs text-slate-400 bg-slate-950 px-4 py-2.5 rounded-lg border border-slate-800">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-slate-300 bg-slate-950 px-5 py-3.5 rounded-xl border border-slate-800">
                             <span><strong>Core Concept:</strong> {sub.keyFormulaOrConcept}</span>
                             {sub.hasVisualizer && (
                               <button
                                 onClick={() => onJumpToVisualizer && onJumpToVisualizer(sub.hasVisualizer!)}
                                 className="flex items-center space-x-1.5 text-indigo-400 hover:text-indigo-300 font-semibold transition-colors"
                               >
-                                <Sparkles className="w-3.5 h-3.5" />
+                                <Sparkles className="w-4 h-4" />
                                 <span>Launch Visualizer</span>
                               </button>
                             )}
@@ -200,10 +200,10 @@ export const QuestionsList: React.FC<QuestionsListProps> = ({ onJumpToVisualizer
                           {/* Code Snippet if present */}
                           {sub.codeSnippet && (
                             <div className="rounded-xl overflow-hidden border border-slate-700">
-                              <div className="bg-slate-800 px-4 py-2 text-xs font-mono text-slate-300 border-b border-slate-700 flex items-center justify-between">
+                              <div className="bg-slate-800 px-5 py-3 text-xs font-mono text-slate-300 border-b border-slate-700 flex items-center justify-between">
                                 <span>Java Implementation</span>
                               </div>
-                              <pre className="p-4 bg-slate-950 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed">
+                              <pre className="p-5 bg-slate-950 text-sm font-mono text-cyan-300 overflow-x-auto leading-relaxed">
                                 <code>{sub.codeSnippet.code}</code>
                               </pre>
                             </div>
